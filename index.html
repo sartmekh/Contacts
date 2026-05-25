@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contacts</title>
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Lexend+Deca:wght@100..900&family=Playwrite+NO:wght@100..400&display=swap" rel="stylesheet">
+
+        <style>
+            body {
+                background-color: #FFD97E;
+                font-family: "Jost", sans-serif;
+            }
+            .wrap {
+                padding: 20px 50px;
+                width: 500px;
+                margin: 200px auto;
+                background-color: #af2a2a;
+                border-radius: 20px;
+                box-shadow: 0px 0px 6vh 0px #a07b2a;
+            }
+            h1 {
+                text-align: center;
+                color: white;
+            }
+            table{
+                border-collapse: collapse;
+                width: 100%;
+                background-color: #f2f2f2;
+            }
+            th, td {
+                border: 1px solid #d1d1d1;
+                padding: 8px;
+                text-align: center;
+            }
+            th {
+                background-color: #cacaca;
+            }
+            button {
+                display: block;
+                margin: 5% auto;
+                padding: 10px 20px;
+                border: none;
+                background-color: #ffdcdc;
+                border-radius: 10px;
+                font-family: "Jost", sans-serif;
+                font-size: 1em;
+                cursor: pointer;
+            }
+        </style>
+
+    </head>
+    <body>
+        <div class="wrap">
+            <h1>Contacts Database</h1>
+
+            <table>
+                <tr>
+                    <th>Slot #</th>
+                    <th>Name</th>
+                </tr>
+                <tr>
+                    <td>0</td>
+                    <td id="0"></td>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td id="1"></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td id="2"></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td id="3"></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td id="4"></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td id="5"></td>
+                </tr>
+            </table>
+
+            <button onclick="findName()">Search Contact</button>
+        </div>
+    
+        <script>
+
+            // array with names and more automatic approach to filling the table
+            // const contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+            const contacts = ["Sator", "Arepo", "Tenet", "Opera", "Rotas", "Latos"];
+            for (let i = 0; i < contacts.length; i++) {
+                document.getElementById(i).textContent = contacts[i];
+            }
+
+            // function findName() to find a name based on input number, though made through recursion for better optimisation
+            // while loop would fit this code much better if we compared whether the contacts array has the name that user inputs. 
+            function findName() {
+
+                let inputNum = parseInt(prompt("Enter a slot number between 0 and 5:"));
+                if (inputNum >= 0 && inputNum < contacts.length) {
+                    alert("You selected name: " + contacts[inputNum]);
+                    let repeat = confirm("Would you like to search for another name? yes or no") ? true : false;
+
+                    if (repeat) {
+                        findName();
+                    }else {
+                        alert("Thank you for using the Contacts Database!");
+                    }
+                }else {
+                    alert("Name not found. Please try again.");
+                }
+            }
+        </script>
+    </body>
+</html>
